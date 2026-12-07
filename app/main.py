@@ -1,5 +1,6 @@
 import logging
 import os
+import sys
 
 import psycopg
 from fastapi import FastAPI, HTTPException
