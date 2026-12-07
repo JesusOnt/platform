@@ -1,4 +1,4 @@
-name: CI
+name: "CI"
 
 on: 
     push:
@@ -30,4 +30,4 @@ jobs:
         steps:
             - uses: actions/checkout@v6
             - run: docker build -t platform:ci .
-        needs: [lint, tests]
+        needs: [lint, test]
