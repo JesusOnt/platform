@@ -3,10 +3,12 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+RUN pip uninstall -y pip
 
 
 FROM python:3.14-slim
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
+RUN python -m pip uninstall -y pip
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 WORKDIR /srv
