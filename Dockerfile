@@ -7,6 +7,7 @@ RUN pip uninstall -y pip
 
 
 FROM python:3.14-slim
+RUN apt-get update && apt-get install -y --only-upgrade passwd login.defs && rm -rf /var/lib/apt/lists/*
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
 RUN python -m pip uninstall -y pip
 COPY --from=builder /opt/venv /opt/venv
