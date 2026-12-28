@@ -9,6 +9,8 @@ permissions:
 jobs:
     comment:
         runs-on: ubuntu-latest
+        permissions:
+            pull-requests: write
         steps:
             - run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="Hola desde el CI"
               env:
