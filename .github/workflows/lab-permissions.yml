@@ -1,0 +1,16 @@
+name: "Lab permissions"
+
+on:
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    comment:
+        runs-on: ubuntu-latest
+        steps:
+            - run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="Hola desde el CI"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PR: ${{ github.event.pull_request.number }}
