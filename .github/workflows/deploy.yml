@@ -22,7 +22,7 @@ jobs:
     deploy-prd:
         needs: [build, deploy-stg]
         runs-on: ubuntu-latest
-        environment: prd
+        environment: prod
         steps:
             - run: echo "PRD recibe $GITHUB_SHA, el secret mide ${#DB_PASSWORD}"
               env:
