@@ -1,0 +1,29 @@
+name: "Deploy"
+
+on:
+    push:
+        branches: [lab/environments]
+
+permissions: {}
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "build una sola vez, commit $GITHUB_SHA"
+    deploy-stg:
+        needs: [build]
+        runs-on: ubuntu-latest
+        environment: stg
+        steps:
+            - run: echo "STG recibe $GITHUB_SHA, el secret mide ${#DB_PASSWORD}"
+              env:
+                  DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    deploy-prd:
+        needs: [build, deploy-stg]
+        runs-on: ubuntu-latest
+        environment: prd
+        steps:
+            - run: echo "PRD recibe $GITHUB_SHA, el secret mide ${#DB_PASSWORD}"
+              env:
+                  DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
